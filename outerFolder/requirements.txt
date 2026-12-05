@@ -1,0 +1,26 @@
+# Requirements for the Adarsh MERN Mentor chatbot (Node.js project)
+# Needs: Node.js 20 or newer (https://nodejs.org) and npm
+#
+# ===== SERVER (run inside /server) =====
+# Already installed in your project (keep as is):
+langchain
+@langchain/google
+@langchain/core
+@tavily/core
+dotenv
+zod
+# New for the chatbot server:
+express
+cors
+#
+# ===== CLIENT (run inside /client) =====
+# Installed automatically by "npm install" using client/package.json:
+react
+react-dom
+react-markdown
+vite
+@vitejs/plugin-react
+#
+# ===== INSTALL COMMANDS =====
+# cd server  && npm install express cors
+# cd client  && npm install

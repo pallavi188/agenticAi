@@ -1,0 +1,8 @@
+Add this to your existing server/package.json (keep everything else):
+
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "terminal": "node index.js"
+  }
