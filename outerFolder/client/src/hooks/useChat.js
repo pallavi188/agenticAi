@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const newId = () => crypto.randomUUID();
 
 export default function useChat() {
@@ -17,7 +19,7 @@ export default function useChat() {
     setMessages((m) => [...m, { role: "user", text: message }, { role: "ai", text: "" }]);
 
     try {
-      const res = await fetch("/api/chat", {
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message, sessionId: sessionId.current }),
@@ -50,7 +52,7 @@ export default function useChat() {
   }, [loading]);
 
   const reset = useCallback(async () => {
-    fetch(`/api/chat/${sessionId.current}`, { method: "DELETE" }).catch(() => {});
+    fetch(`${API_URL}/api/chat/${sessionId.current}`, { method: "DELETE" }).catch(() => {});
     sessionId.current = newId();
     setMessages([]);
     setError("");
