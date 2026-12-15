@@ -6,7 +6,10 @@ import { agent, createSystemMessage } from "./agent.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors({ origin: ["http://localhost:5173"] }));
+app.use(cors({ origin: [
+  "http://localhost:5173",
+  "https://agentic-ai-black-nine.vercel.app"
+] }));
 app.use(express.json({ limit: "1mb" }));
 
 // One conversation history per session (in memory, resets when the server restarts)
